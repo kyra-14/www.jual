@@ -8,10 +8,10 @@ export default function NotFoundPage() {
 
   return (
     <section className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-4 py-16 text-center">
-      <span className="inline-flex items-center rounded-full border border-brand-200 bg-brand-50 px-4 py-1 text-sm font-extrabold text-brand-700">
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">
         {translations.notFound.code}
-      </span>
-      <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      </p>
+      <h1 className="mt-3 text-3xl font-extrabold tracking-[-0.025em] text-slate-900 sm:text-4xl">
         {pick(translations.notFound.title)}
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">

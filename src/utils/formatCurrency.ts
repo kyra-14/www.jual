@@ -4,7 +4,7 @@ import type { Language } from '../types/common';
  * Memformat angka ke format Rupiah Indonesia dengan pemisah ribuan titik (contoh: Rp 900.000).
  */
 export function formatRupiah(amount: number): string {
-  const safeAmount = Math.max(0, Math.round(amount));
+  const safeAmount = Number.isFinite(amount) ? Math.max(0, Math.round(amount)) : 0;
   const formatted = new Intl.NumberFormat('id-ID', {
     maximumFractionDigits: 0,
   }).format(safeAmount);

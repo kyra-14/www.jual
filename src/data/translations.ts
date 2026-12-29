@@ -14,8 +14,8 @@ export const translations = {
         en: 'Pixelindo — Professional & Affordable Web Development Services',
       },
       description: {
-        id: 'Jasa pembuatan Landing Page mulai Rp 900 rb, Company Website Rp 1,5 jt, Toko Online Rp 2 jt, dan Custom Web App. Cek estimasi harga & order via WhatsApp.',
-        en: 'Landing Pages from Rp 900K, Company Websites from Rp 1.5M, Online Stores from Rp 2M, and Custom Web Apps. Estimate your cost & order via WhatsApp.',
+        id: 'Jasa pembuatan Landing Page mulai Rp 700 rb, Company Website Rp 1,2 jt, Toko Online Rp 1,6 jt, dan Custom Web App. Cek estimasi harga & order via WhatsApp.',
+        en: 'Landing Pages from Rp 700K, Company Websites from Rp 1.2M, Online Stores from Rp 1.6M, and Custom Web Apps. Estimate your cost & order via WhatsApp.',
       },
     },
     services: {
@@ -71,16 +71,16 @@ export const translations = {
   },
   home: {
     badge: {
-      id: 'Partner Digital untuk UMKM, Personal Brand, Startup & Company',
-      en: 'Digital Partner for SMEs, Personal Brands, Startups & Companies',
+      id: 'Untuk UMKM, Personal Brand, Perusahaan & Startup',
+      en: 'For SMEs, Personal Brands, Companies & Startups',
     },
     heroTitle: {
-      id: 'Bangun Website Profesional yang Siap Menghasilkan Klien',
-      en: 'Build a Professional Website Ready to Convert Clients',
+      id: 'Bangun Website Profesional dengan Biaya Jelas Sejak Awal',
+      en: 'Build a Professional Website with Clear Upfront Pricing',
     },
     heroSubtitle: {
-      id: 'Mulai dari Rp 900 rb. Cek estimasi biaya terlebih dahulu secara transparan, pilih paket sesuai kebutuhan, lalu konsultasi langsung ke WhatsApp tanpa ribet.',
-      en: 'Starting from Rp 900K. Check transparent cost estimates first, pick the right package, and consult directly via WhatsApp effortlessly.',
+      id: 'Mulai dari Rp 700 rb. Simulasikan estimasi biaya sesuai kebutuhan, pilih paket yang pas, lalu lanjutkan diskusi langsung via WhatsApp.',
+      en: 'Starting from Rp 700K. Estimate your scope before committing, compare fixed packages, and finalize details directly on WhatsApp.',
     },
     ctaPrimary: {
       id: 'Hitung Estimasi Harga',
@@ -91,7 +91,7 @@ export const translations = {
       en: 'Consult via WhatsApp',
     },
     statsLabel1: { id: 'Mulai Dari', en: 'Starting From' },
-    statsValue1: { id: 'Rp 900 rb', en: 'Rp 900K' },
+    statsValue1: { id: 'Rp 700 rb', en: 'Rp 700K' },
     statsLabel2: { id: 'Estimasi Pengerjaan', en: 'Delivery Time' },
     statsValue2: { id: '3 – 14 Hari', en: '3 – 14 Days' },
     statsLabel3: { id: 'Desain Responsif', en: 'Responsive UI' },
@@ -101,25 +101,60 @@ export const translations = {
       en: 'Web Development Services',
     },
     servicesSectionSubtitle: {
-      id: 'Transparansi harga sejak awal untuk setiap kebutuhan bisnis Anda.',
-      en: 'Transparent pricing from day one for every business stage.',
+      id: 'Rincian biaya awal yang jelas untuk setiap tahap kebutuhan bisnis.',
+      en: 'Clear starting rates tailored to each stage of your business.',
     },
     viewAllPackages: { id: 'Lihat Semua Paket', en: 'View All Packages' },
     popularPackagesTitle: { id: 'Paket Pilihan Populer', en: 'Popular Packages' },
     popularPackagesSubtitle: {
-      id: 'Pilih paket siap jalan atau sesuaikan fitur di halaman estimasi.',
-      en: 'Choose a ready-to-launch package or customize features in the estimator.',
+      id: 'Paket siap pakai dengan scope terukur, atau susun kebutuhan sendiri di kalkulator estimasi.',
+      en: 'Ready-to-start packages with defined scope, or configure your own in the estimator.',
     },
     portfolioPreviewTitle: { id: 'Portofolio Terbaru', en: 'Recent Portfolio' },
     portfolioPreviewSubtitle: {
-      id: 'Contoh proyek dengan performa cepat dan tampilan modern.',
-      en: 'Sample projects crafted for speed and modern aesthetics.',
+      id: 'Contoh proyek yang dibangun untuk kecepatan akses dan kejelasan alur konversi.',
+      en: 'Representative builds structured for fast loading and clear conversion paths.',
     },
     viewAllPortfolio: { id: 'Lihat Semua Portofolio', en: 'Explore Full Portfolio' },
-    testimonialsTitle: { id: 'Kata Klien Kami', en: 'Client Testimonials' },
+    testimonialsTitle: { id: 'Kata Klien & Ulasan Pengguna', en: 'Client & User Reviews' },
     testimonialsSubtitle: {
-      id: 'Kepercayaan dari pemilik usaha, kreator, dan tim perusahaan.',
-      en: 'Trusted by business owners, creators, and company teams.',
+      id: 'Pengalaman pemilik usaha, kreator, dan pengguna yang bekerja bersama kami.',
+      en: 'Feedback from business owners, makers, and clients who worked with us.',
+    },
+    reviewsSummarySuffix: { id: 'ulasan', en: 'reviews' },
+    writeReviewButton: { id: 'Tulis Ulasan', en: 'Write a Review' },
+    closeReviewButton: { id: 'Tutup Form', en: 'Close Form' },
+    reviewFormTitle: { id: 'Bagikan Pengalaman Anda', en: 'Share Your Experience' },
+    reviewFormNote: {
+      id: 'Ulasan langsung tampil di browser ini. Anda juga bisa mengirimkannya ke WhatsApp admin agar ditampilkan untuk semua pengunjung.',
+      en: 'Your review appears immediately in this browser. You can also send it to our WhatsApp admin for public listing.',
+    },
+    reviewNameLabel: { id: 'Nama Lengkap *', en: 'Full Name *' },
+    reviewNamePlaceholder: { id: 'Contoh: Budi Santoso', en: 'Example: Budi Santoso' },
+    reviewRoleLabel: { id: 'Usaha / Peran (opsional)', en: 'Business / Role (optional)' },
+    reviewRolePlaceholder: { id: 'Contoh: Pemilik Toko Kopi', en: 'Example: Coffee Shop Owner' },
+    reviewServiceLabel: { id: 'Layanan / Proyek (opsional)', en: 'Service / Project (optional)' },
+    reviewServicePlaceholder: { id: 'Contoh: Landing Page / E-Commerce', en: 'Example: Landing Page / E-Commerce' },
+    reviewRatingLabel: { id: 'Rating Bintang *', en: 'Star Rating *' },
+    reviewQuoteLabel: { id: 'Ulasan Anda *', en: 'Your Review *' },
+    reviewQuotePlaceholder: {
+      id: 'Ceritakan pengalaman Anda menggunakan website dari Pixelindo...',
+      en: 'Share your experience working with Pixelindo...',
+    },
+    reviewSubmitButton: { id: 'Simpan & Tampilkan Ulasan', en: 'Publish Review' },
+    reviewSendWaButton: { id: 'Kirim ke WhatsApp Admin', en: 'Send to Admin via WhatsApp' },
+    reviewLocalBadge: { id: 'Ulasan Anda', en: 'Your Review' },
+    reviewSavedNotice: {
+      id: 'Ulasan berhasil ditambahkan di halaman ini.',
+      en: 'Your review has been added to this page.',
+    },
+    reviewSessionOnlyNotice: {
+      id: 'Ulasan tampil di sesi ini (penyimpanan browser tidak tersedia). Silakan kirim ke WhatsApp admin agar tersimpan.',
+      en: 'Review shown for this session (browser storage is unavailable). Please send it to our WhatsApp admin to save it.',
+    },
+    reviewValidationError: {
+      id: 'Mohon isi nama dan ulasan Anda terlebih dahulu.',
+      en: 'Please fill in both your name and review first.',
     },
     finalCtaTitle: {
       id: 'Sudah Ada Gambaran Kebutuhan Website Anda?',
@@ -133,11 +168,34 @@ export const translations = {
   services: {
     title: { id: 'Layanan & Paket Harga', en: 'Services & Pricing Packages' },
     subtitle: {
-      id: 'Setiap kategori memiliki pilihan tier agar Anda bisa menyesuaikan fitur dan anggaran. Klik pesan untuk langsung terhubung ke WhatsApp.',
-      en: 'Each category offers multiple tiers so you can match features with your budget. Click order to chat directly on WhatsApp.',
+      id: 'Setiap kategori memiliki pilihan tier (sudah termasuk hosting & SSL) agar Anda bisa menyesuaikan fitur dan anggaran. Klik pesan untuk langsung terhubung ke WhatsApp.',
+      en: 'Each category offers multiple tiers (hosting & SSL included) so you can match features with your budget. Click order to chat directly on WhatsApp.',
     },
     orderButton: { id: 'Pesan Paket via WhatsApp', en: 'Order Package via WhatsApp' },
     popularBadge: { id: 'Paling Populer', en: 'Most Popular' },
+    promoBadge: { id: 'Promo Awal', en: 'Intro Rate' },
+    ownershipTitle: {
+      id: 'Alur Kerja Jelas & Tanpa Biaya Tersembunyi',
+      en: 'Clear Delivery Process & Zero Hidden Fees',
+    },
+    ownershipSubtitle: {
+      id: 'Setiap proyek mengikuti 4 langkah terstruktur — lengkap dengan hak milik penuh akun & transparansi biaya tahun ke-2 sejak awal.',
+      en: 'Every project follows 4 structured milestones — with full client account ownership and transparent year-2 renewal info upfront.',
+    },
+    workflowSteps: {
+      id: [
+        { title: '1. Checklist Materi via WA', desc: 'Kirim estimasi paket ke WhatsApp, lalu terima panduan materi ringkas (teks, foto, & referensi).' },
+        { title: '2. DP Awal & Preview Link', desc: 'Desain & build dimulai. Anda bisa pantau dan tes langsung lewat preview link dari HP.' },
+        { title: '3. Revisi & Pelunasan', desc: 'Penyesuaian sesuai kuota paket hingga disetujui, lalu pelunasan sebelum website go-live.' },
+        { title: '4. Akses Penuh & Garansi', desc: 'Domain & hosting milik Anda penuh, biaya tahun ke-2 transparan, plus garansi bug 30 hari.' },
+      ],
+      en: [
+        { title: '1. Quick Intake via WA', desc: 'Send your estimate on WhatsApp and receive a concise content checklist (copy, photos, refs).' },
+        { title: '2. Down Payment & Live Preview', desc: 'Design & development begin with a live preview link you can test directly on mobile.' },
+        { title: '3. Revisions & Final Payment', desc: 'Included revision rounds until sign-off, followed by final payment before launch.' },
+        { title: '4. Full Ownership & Warranty', desc: 'Full client-owned domain & hosting, clear year-2 renewal terms, and 30-day bug warranty.' },
+      ],
+    },
     customBannerTitle: {
       id: 'Butuh Kombinasi Fitur Khusus?',
       en: 'Need a Custom Feature Mix?',

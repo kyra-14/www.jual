@@ -22,6 +22,10 @@ function renderWithProviders(ui: React.ReactNode, initialEntry = '/') {
 }
 
 describe('Feature Pages', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
   it('HomePage renders CTAs to estimator and WhatsApp', () => {
     renderWithProviders(<HomePage />);
     expect(screen.getAllByRole('link', { name: /Hitung Estimasi Harga/i })[0]).toHaveAttribute(
@@ -34,32 +38,68 @@ describe('Feature Pages', () => {
     );
   });
 
-  it('ServicesPage renders multi-tier packages with encoded WhatsApp order links', () => {
-    renderWithProviders(<ServicesPage />);
+  it('HomePage allows users to submit a star review, updates summary, and offers WhatsApp submission', () => {
+    renderWithProviders(<HomePage />);
+    expect(screen.getByTestId('reviews-summary')).toHaveTextContent('5.0');
+    expect(screen.getByTestId('reviews-summary')).toHaveTextContent('3 ulasan');
+
+    fireEvent.click(screen.getByRole('button', { name: /Tulis Ulasan/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Simpan & Tampilkan Ulasan/i }));
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/Nama Lengkap/i), {
+      target: { value: 'Andi Wijaya' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Beri rating 4 bintang/i }));
+    fireEvent.change(screen.getByLabelText(/Ulasan Anda/i), {
+      target: { value: 'Pelayanan cepat dan hasilnya sesuai ekspektasi.' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /Simpan & Tampilkan Ulasan/i }));
+
+    expect(screen.getByText('Andi Wijaya')).toBeInTheDocument();
+    expect(screen.getByTestId('reviews-summary')).toHaveTextContent('4.8');
+    expect(screen.getByTestId('reviews-summary')).toHaveTextContent('4 ulasan');
+
+    const waReviewLink = screen.getByRole('link', { name: /Kirim ke WhatsApp Admin/i });
+    expect(waReviewLink.getAttribute('href')).toContain('Andi%20Wijaya');
+  });
+
+  it('ServicesPage renders multi-tier packages with strikethrough original prices and no percentage/discount badges', () => {
+    const { container } = renderWithProviders(<ServicesPage />);
     const orderLinks = screen.getAllByRole('link', { name: /Pesan Paket via WhatsApp/i });
     expect(orderLinks.length).toBeGreaterThanOrEqual(12);
     expect(orderLinks[0].getAttribute('href')).toContain('Landing%20Starter');
+    expect(orderLinks[0].getAttribute('href')).toContain('Rp%20700.000');
+
+    const strikeElements = container.querySelectorAll('s.line-through');
+    expect(strikeElements.length).toBeGreaterThanOrEqual(9);
+    expect(container.textContent).not.toMatch(/%|diskon|discount/i);
   });
 
   it('EstimatorPage recalculates total and updates WhatsApp URL on interaction', () => {
     renderWithProviders(<EstimatorPage />);
-    expect(screen.getByTestId('estimate-total')).toHaveTextContent('Rp 900.000');
+    expect(screen.getByTestId('estimate-total')).toHaveTextContent('Rp 700.000');
 
     fireEvent.click(screen.getByRole('button', { name: /Company Website/i }));
-    expect(screen.getByTestId('estimate-total')).toHaveTextContent('Rp 1.500.000');
+    expect(screen.getByTestId('estimate-total')).toHaveTextContent('Rp 1.200.000');
 
-    fireEvent.click(screen.getByText(/Setup Domain/i));
-    expect(screen.getByTestId('estimate-total')).toHaveTextContent('Rp 1.850.000');
+    fireEvent.click(screen.getByText(/Registrasi Domain/i));
+    expect(screen.getByTestId('estimate-total')).toHaveTextContent('Rp 1.550.000');
 
     const waButton = screen.getByRole('link', { name: /Kirim Estimasi ke WhatsApp/i });
-    expect(waButton.getAttribute('href')).toContain('Rp%201.850.000');
+    expect(waButton.getAttribute('href')).toContain('Rp%201.550.000');
 
     fireEvent.click(screen.getByRole('button', { name: /Custom Application/i }));
     expect(screen.getByTestId('estimate-total')).toHaveTextContent('Harga Menyesuaikan');
   });
 
-  it('PortfolioPage filters items accurately by category', () => {
+  it('PortfolioPage filters items accurately by category and renders project screenshots', () => {
     renderWithProviders(<PortfolioPage />);
+    const images = screen.getAllByRole('img');
+    expect(images).toHaveLength(3);
+    expect(images[0].getAttribute('src')).toContain('/assets/portfolio/');
+
     const ecommerceCount = portfolioItems.filter((i) => i.category === 'ecommerce').length;
 
     fireEvent.click(screen.getByRole('button', { name: /E-Commerce/i }));

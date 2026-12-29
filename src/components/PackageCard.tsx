@@ -1,8 +1,8 @@
-import { Check, Clock, MessageCircle, Sparkles } from 'lucide-react';
+import { Check, Clock, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import type { PackageTier } from '../data/services';
 import { translations } from '../data/translations';
-import { formatPriceLabel } from '../utils/formatCurrency';
+import { formatPriceLabel, formatRupiah } from '../utils/formatCurrency';
 import { buildPackageOrderMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 
 interface PackageCardProps {
@@ -18,6 +18,11 @@ export function PackageCard({ serviceName, tier }: PackageCardProps) {
     isCustom: tier.isCustom,
   });
 
+  const originalPriceLabel =
+    tier.originalPrice && tier.price !== null && tier.originalPrice > tier.price
+      ? formatRupiah(tier.originalPrice)
+      : null;
+
   const waHref = buildWhatsAppUrl(
     buildPackageOrderMessage({
       lang,
@@ -30,23 +35,22 @@ export function PackageCard({ serviceName, tier }: PackageCardProps) {
   return (
     <article
       data-reveal
-      className={`relative flex flex-col justify-between rounded-2xl border bg-white p-6 transition-all hover:-translate-y-0.5 hover:shadow-soft ${
+      className={`relative flex flex-col justify-between rounded-2xl border bg-white p-6 transition-colors ${
         tier.isPopular
-          ? 'border-brand-400 shadow-soft ring-2 ring-brand-100'
-          : 'border-slate-200'
+          ? 'border-brand-600 ring-1 ring-brand-600/20'
+          : 'border-slate-200 hover:border-slate-300'
       }`}
     >
       <div>
         <div className="flex items-start justify-between gap-2">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500">
               {serviceName}
             </p>
-            <h3 className="mt-1 text-lg font-bold text-slate-900">{pick(tier.name)}</h3>
+            <h3 className="mt-1 text-lg font-bold tracking-tight text-slate-900">{pick(tier.name)}</h3>
           </div>
           {tier.isPopular && (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-600 px-2.5 py-1 text-[11px] font-semibold text-white">
-              <Sparkles className="h-3 w-3" aria-hidden="true" />
+            <span className="inline-flex shrink-0 items-center rounded-md bg-brand-600 px-2.5 py-1 text-[11px] font-semibold text-white">
               {pick(translations.services.popularBadge)}
             </span>
           )}
@@ -55,6 +59,16 @@ export function PackageCard({ serviceName, tier }: PackageCardProps) {
         <p className="mt-2 text-sm text-slate-600">{pick(tier.tagline)}</p>
 
         <div className="mt-5 rounded-xl bg-slate-50 px-4 py-3 border border-slate-100">
+          {originalPriceLabel && (
+            <div className="flex flex-wrap items-center gap-2">
+              <s className="text-sm font-medium text-slate-400 line-through">
+                {originalPriceLabel}
+              </s>
+              <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                {pick(translations.services.promoBadge)}
+              </span>
+            </div>
+          )}
           <div className="text-2xl font-extrabold tracking-tight text-slate-900">{priceLabel}</div>
           <div className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-500">
             <Clock className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />

@@ -1,4 +1,3 @@
-import { Calculator, FolderKanban, HelpCircle, Home, Layers, MessageCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
@@ -22,14 +21,14 @@ export function Navbar() {
   return (
     <>
       {/* Desktop Floating Pill Navbar */}
-      <header className="pointer-events-none fixed inset-x-0 top-4 z-40 hidden px-4 md:block">
+      <header className="pointer-events-none fixed inset-x-0 top-4 z-50 hidden justify-center px-4 md:flex">
         <nav
           aria-label="Primary Navigation"
-          className="pointer-events-auto mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border border-slate-200/90 bg-white/85 px-3 py-2 shadow-pill backdrop-blur-md"
+          className="pointer-events-auto inline-flex items-center gap-3 rounded-full border border-slate-200/90 bg-white/90 px-2.5 py-1.5 shadow-[0_16px_40px_-12px_rgba(15,23,42,0.22)] ring-1 ring-slate-900/[0.04] backdrop-blur-xl lg:gap-5 lg:px-3.5 lg:py-2"
         >
           <Link
             to="/"
-            className="flex items-center gap-2.5 rounded-full pl-1 pr-2 py-1 transition-opacity hover:opacity-90"
+            className="flex items-center gap-2 rounded-full pl-1 pr-2 py-1 transition-opacity hover:opacity-90"
           >
             <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-slate-950 ring-1 ring-slate-200">
               <img
@@ -43,7 +42,7 @@ export function Navbar() {
             </span>
           </Link>
 
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5 lg:gap-1">
             {navItems.map((item) => {
               const label = pick(translations.nav[item.key]);
               const isActive = pathname === item.to;
@@ -52,18 +51,17 @@ export function Navbar() {
                   <NavLink
                     to={item.to}
                     end={item.to === '/'}
-                    className={`relative inline-flex items-center rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                      isActive ? 'text-brand-700' : 'text-slate-600 hover:text-slate-900'
-                    }`}
+                    className={`relative inline-flex items-center rounded-full px-3 py-1.5 text-sm font-medium transition-colors lg:px-3.5 lg:py-2 ${isActive ? 'text-brand-700 font-semibold' : 'text-slate-600 hover:text-slate-900'
+                      }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="desktop-nav-pill"
                         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-full bg-brand-50 ring-1 ring-brand-200/80"
+                        className="absolute inset-0 rounded-full bg-brand-50 ring-1 ring-brand-200"
                       />
                     )}
-                    <span className="relative z-10">{label}</span>
+                    <span className="relative z-10 whitespace-nowrap">{label}</span>
                   </NavLink>
                 </li>
               );
@@ -80,11 +78,10 @@ export function Navbar() {
                 type="button"
                 onClick={() => setLang('id')}
                 aria-pressed={lang === 'id'}
-                className={`rounded-full px-2.5 py-1.5 transition-colors ${
-                  lang === 'id'
+                className={`rounded-full px-2.5 py-1 transition-colors ${lang === 'id'
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-500 hover:text-slate-800'
-                }`}
+                  }`}
               >
                 ID
               </button>
@@ -92,11 +89,10 @@ export function Navbar() {
                 type="button"
                 onClick={() => setLang('en')}
                 aria-pressed={lang === 'en'}
-                className={`rounded-full px-2.5 py-1.5 transition-colors ${
-                  lang === 'en'
+                className={`rounded-full px-2.5 py-1 transition-colors ${lang === 'en'
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-500 hover:text-slate-800'
-                }`}
+                  }`}
               >
                 EN
               </button>
@@ -106,7 +102,7 @@ export function Navbar() {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
             >
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{pick(translations.nav.ctaChat)}</span>
@@ -115,8 +111,8 @@ export function Navbar() {
         </nav>
       </header>
 
-      {/* Mobile Top Brand Bar + Language Switcher */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 px-4 py-2.5 backdrop-blur-md md:hidden">
+      {/* Mobile Compact Top Brand Bar + Language Switcher */}
+      <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/85 px-4 py-2.5 backdrop-blur-md md:hidden">
         <div className="mx-auto flex max-w-lg items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-xl bg-slate-950 ring-1 ring-slate-200">
@@ -145,9 +141,8 @@ export function Navbar() {
               type="button"
               onClick={() => setLang('id')}
               aria-pressed={lang === 'id'}
-              className={`min-h-[34px] rounded-full px-2.5 py-1 transition-colors ${
-                lang === 'id' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'
-              }`}
+              className={`min-h-[34px] rounded-full px-2.5 py-1 transition-colors ${lang === 'id' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'
+                }`}
             >
               ID
             </button>
@@ -155,9 +150,8 @@ export function Navbar() {
               type="button"
               onClick={() => setLang('en')}
               aria-pressed={lang === 'en'}
-              className={`min-h-[34px] rounded-full px-2.5 py-1 transition-colors ${
-                lang === 'en' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'
-              }`}
+              className={`min-h-[34px] rounded-full px-2.5 py-1 transition-colors ${lang === 'en' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'
+                }`}
             >
               EN
             </button>
@@ -165,10 +159,10 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Bottom Tab Bar */}
+      {/* Mobile Floating Bottom Tab Bar */}
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/90 bg-white/95 px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.12)] backdrop-blur-lg md:hidden"
+        className="fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-slate-200/90 bg-white/95 px-1.5 py-1.5 shadow-[0_14px_34px_-8px_rgba(15,23,42,0.22)] ring-1 ring-slate-900/[0.05] backdrop-blur-xl md:hidden"
       >
         <ul className="mx-auto grid max-w-lg grid-cols-5 gap-1">
           {navItems.map((item) => {
@@ -180,15 +174,14 @@ export function Navbar() {
                 <NavLink
                   to={item.to}
                   end={item.to === '/'}
-                  className={`relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-medium transition-colors ${
-                    isActive ? 'text-brand-700' : 'text-slate-500 hover:text-slate-800'
-                  }`}
+                  className={`relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-medium transition-colors ${isActive ? 'text-brand-700 font-semibold' : 'text-slate-500 hover:text-slate-800'
+                    }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="mobile-tab-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-brand-50 ring-1 ring-brand-200/80"
+                      className="absolute inset-0 rounded-xl bg-brand-50 ring-1 ring-brand-200"
                     />
                   )}
                   <Icon className="relative z-10 h-4 w-4" aria-hidden="true" />

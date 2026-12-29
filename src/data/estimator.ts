@@ -1,10 +1,12 @@
 import type { LocalizedText, ServiceCategoryId } from '../types/common';
+import { serviceCategories } from './services';
 
 export interface EstimatorServiceOption {
   id: ServiceCategoryId;
   name: LocalizedText;
   description: LocalizedText;
   basePrice: number;
+  originalBasePrice?: number;
   isCustom: boolean;
 }
 
@@ -22,34 +24,51 @@ export interface EstimatorAddOnOption {
   price: number;
 }
 
+function getServicePricing(id: ServiceCategoryId) {
+  const category = serviceCategories.find((item) => item.id === id);
+  return {
+    basePrice: category?.startingPrice ?? 0,
+    originalBasePrice: category?.startingOriginalPrice ?? undefined,
+    isCustom: Boolean(category?.isCustom),
+  };
+}
+
 export const estimatorServices: EstimatorServiceOption[] = [
   {
     id: 'landing',
     name: { id: 'Landing Pages', en: 'Landing Pages' },
-    description: { id: 'Mulai Rp 900.000 — fokus promosi & closing WA', en: 'From Rp 900.000 — promo & WA conversion' },
-    basePrice: 900000,
-    isCustom: false,
+    description: {
+      id: 'Halaman promosi fokus konversi & closing langsung ke WA',
+      en: 'Conversion-focused promotional page built for WA closing',
+    },
+    ...getServicePricing('landing'),
   },
   {
     id: 'company',
     name: { id: 'Company Website', en: 'Company Website' },
-    description: { id: 'Mulai Rp 1.500.000 — profil perusahaan profesional', en: 'From Rp 1.500.000 — corporate profile' },
-    basePrice: 1500000,
-    isCustom: false,
+    description: {
+      id: 'Profil perusahaan profesional untuk bangun kredibilitas B2B',
+      en: 'Professional corporate profile for client & B2B trust',
+    },
+    ...getServicePricing('company'),
   },
   {
     id: 'ecommerce',
     name: { id: 'E-Commerce / Toko Online', en: 'E-Commerce / Online Store' },
-    description: { id: 'Mulai Rp 2.000.000 — katalog & keranjang belanja', en: 'From Rp 2.000.000 — catalog & shopping flow' },
-    basePrice: 2000000,
-    isCustom: false,
+    description: {
+      id: 'Katalog produk, keranjang belanja WA, atau checkout otomatis',
+      en: 'Product catalog, WhatsApp cart, or automated checkout',
+    },
+    ...getServicePricing('ecommerce'),
   },
   {
     id: 'custom',
     name: { id: 'Custom Application', en: 'Custom Application' },
-    description: { id: 'Harga menyesuaikan — sistem & alur khusus', en: 'Custom quote — tailored web application' },
-    basePrice: 0,
-    isCustom: true,
+    description: {
+      id: 'Sistem & alur bisnis khusus sesuai kebutuhan unik Anda',
+      en: 'Tailored web application for your unique business workflows',
+    },
+    ...getServicePricing('custom'),
   },
 ];
 
@@ -77,8 +96,11 @@ export const estimatorScales: EstimatorScaleOption[] = [
 export const estimatorAddOns: EstimatorAddOnOption[] = [
   {
     id: 'domain-hosting',
-    name: { id: 'Setup Domain (.com/.id) & Hosting 1 Tahun', en: 'Domain (.com/.id) & 1-Year Hosting Setup' },
-    description: { id: 'Dibantu registrasi, DNS, dan SSL HTTPS aktif', en: 'Registration, DNS configuration, and active SSL HTTPS' },
+    name: { id: 'Registrasi Domain (.com/.id) & Upgrade Hosting 1 Tahun', en: 'Domain (.com/.id) Registration & 1-Year Hosting Upgrade' },
+    description: {
+      id: 'Domain 100% atas nama Anda + tambahan kapasitas hosting (paket dasar sudah termasuk hosting & SSL Tahun 1)',
+      en: 'Domain 100% under your name + extra hosting capacity (base packages already include Year-1 hosting & SSL)',
+    },
     price: 350000,
   },
   {

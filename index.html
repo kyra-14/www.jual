@@ -3,10 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';"
+    />
     <title>Pixelindo — Jasa Pembuatan Website Profesional & Terjangkau</title>
     <meta
       name="description"
-      content="Pixelindo melayani jasa pembuatan Landing Page mulai Rp 900 rb, Company Website mulai Rp 1,5 jt, E-Commerce mulai Rp 2 jt, dan Custom Web App. Cek estimasi harga dan konsultasi langsung via WhatsApp."
+      content="Pixelindo melayani jasa pembuatan Landing Page mulai Rp 700 rb, Company Website mulai Rp 1,2 jt, E-Commerce mulai Rp 1,6 jt, dan Custom Web App. Cek estimasi harga dan konsultasi langsung via WhatsApp."
     />
 
     <!-- Open Graph / Social Share -->
@@ -15,7 +20,7 @@
     <meta property="og:title" content="Pixelindo — Jasa Pembuatan Website Profesional & Terjangkau" />
     <meta
       property="og:description"
-      content="Landing Page mulai Rp 900 rb, Company Website Rp 1,5 jt, Toko Online Rp 2 jt, hingga Custom App. Hitung estimasi biaya & order langsung lewat WhatsApp."
+      content="Landing Page mulai Rp 700 rb, Company Website Rp 1,2 jt, Toko Online Rp 1,6 jt, hingga Custom App. Hitung estimasi biaya & order langsung lewat WhatsApp."
     />
     <meta property="og:image" content="/assets/pixelindo-logo.jpg" />
     <meta property="og:image:alt" content="Pixelindo Web Development Services" />
@@ -25,7 +30,7 @@
     <meta name="twitter:title" content="Pixelindo — Jasa Pembuatan Website Profesional & Terjangkau" />
     <meta
       name="twitter:description"
-      content="Landing Page mulai Rp 900 rb, Company Website Rp 1,5 jt, Toko Online Rp 2 jt, hingga Custom App. Hitung estimasi biaya & order langsung lewat WhatsApp."
+      content="Landing Page mulai Rp 700 rb, Company Website Rp 1,2 jt, Toko Online Rp 1,6 jt, hingga Custom App. Hitung estimasi biaya & order langsung lewat WhatsApp."
     />
     <meta name="twitter:image" content="/assets/pixelindo-logo.jpg" />
 
@@ -38,21 +43,7 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <script>
-      // Memulihkan path SPA yang diarahkan dari public/404.html di GitHub Pages
-      (function (l) {
-        if (l.search[1] === '/') {
-          var decoded = l.search
-            .slice(1)
-            .split('&')
-            .map(function (s) {
-              return s.replace(/~and~/g, '&');
-            })
-            .join('?');
-          window.history.replaceState(null, '', l.pathname.slice(0, -1) + decoded + l.hash);
-        }
-      })(window.location);
-    </script>
+    <script src="/spa-restore.js"></script>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-brand-100 selection:text-brand-900">
     <div id="root"></div>

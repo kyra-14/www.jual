@@ -37,11 +37,15 @@ export function calculateEstimate({
 
   const uniqueAddOnIds = new Set(addOnIds);
   const selectedAddOns = estimatorAddOns.filter((addon) => uniqueAddOnIds.has(addon.id));
-  const addOnsTotal = selectedAddOns.reduce((sum, addon) => sum + addon.price, 0);
+  const addOnsTotal = selectedAddOns.reduce(
+    (sum, addon) => sum + (Number.isFinite(addon.price) ? Math.max(0, addon.price) : 0),
+    0,
+  );
 
   const isCustom = service.isCustom;
-  const basePrice = isCustom ? 0 : service.basePrice;
-  const scalePrice = isCustom ? 0 : scale.additionalCost;
+  const basePrice = isCustom || !Number.isFinite(service.basePrice) ? 0 : Math.max(0, service.basePrice);
+  const scalePrice =
+    isCustom || !Number.isFinite(scale.additionalCost) ? 0 : Math.max(0, scale.additionalCost);
   const totalPrice = basePrice + scalePrice + addOnsTotal;
 
   return {

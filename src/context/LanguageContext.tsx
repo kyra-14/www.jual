@@ -51,9 +51,11 @@ export function LanguageProvider({
   }, [lang]);
 
   const value = useMemo<LanguageContextValue>(() => {
-    const setLang = (next: Language) => setLangState(next);
+    const setLang = (next: Language) => {
+      setLangState(next === 'en' ? 'en' : 'id');
+    };
     const toggleLang = () => setLangState((prev) => (prev === 'id' ? 'en' : 'id'));
-    const pick = (text: LocalizedText) => text[lang];
+    const pick = (text: LocalizedText) => text?.[lang] ?? text?.[siteConfig.defaultLanguage] ?? '';
     return { lang, setLang, toggleLang, pick };
   }, [lang]);
 

@@ -13,20 +13,19 @@ export const siteConfig = {
     en: 'Web Development Services',
   } satisfies LocalizedText,
 
-  // PLACEHOLDER — Ganti dengan nomor WhatsApp aktif kamu sebelum rilis
-  whatsappNumber: '6281234567890',
-  whatsappDisplay: '+62 812-3456-7890',
+  whatsappNumber: '6281584499317',
+  whatsappDisplay: '+62 815-8449-9317',
 
-  // PLACEHOLDER — Ganti dengan email & domain resmi saat DNS sudah aktif
-  email: 'halo@pixelindo.example',
+  email: 'pixelindo.studeo@gmail.com',
+  // PLACEHOLDER — Ganti dengan domain resmi saat DNS sudah aktif
   domain: 'pixelindo.example',
   location: {
     id: 'Indonesia (Layanan Remote Seluruh Indonesia)',
     en: 'Indonesia (Remote Service Nationwide & Global)',
   } satisfies LocalizedText,
   operatingHours: {
-    id: 'Senin – Sabtu, 09.00 – 20.00 WIB',
-    en: 'Monday – Saturday, 09:00 – 20:00 WIB',
+    id: 'Senin – Sabtu, 09.00 – 18.00 WIB',
+    en: 'Monday – Saturday, 09:00 – 18:00 WIB',
   } satisfies LocalizedText,
 
   defaultLanguage: 'id' as Language,

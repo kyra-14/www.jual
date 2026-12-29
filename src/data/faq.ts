@@ -21,23 +21,23 @@ export const faqItems: FaqItem[] = [
   {
     id: 'faq-2',
     question: {
-      id: 'Apakah harga yang tertera sudah termasuk domain dan hosting?',
-      en: 'Do the listed prices include domain and hosting?',
+      id: 'Apakah harga yang tertera sudah termasuk hosting, domain, dan bagaimana biaya tahun ke-2?',
+      en: 'Do prices include hosting & domain, and what are year-2 renewal costs?',
     },
     answer: {
-      id: 'Harga dasar berfokus pada jasa desain & pengembangan website agar lebih transparan. Jika Anda belum punya domain/hosting, Anda bisa mencentang add-on Setup Domain & Hosting di Kalkulator Estimasi atau konsultasi via WhatsApp.',
-      en: 'Base prices cover design & development for clarity. If you do not have a domain or hosting yet, you can add the Domain & Hosting Setup option in the Price Estimator or ask us on WhatsApp.',
+      id: 'Seluruh paket website di Pixelindo sudah termasuk hosting dan SSL HTTPS aktif untuk 1 tahun pertama tanpa biaya tersembunyi. Jika Anda belum punya nama domain (.com/.id), tersedia add-on registrasi domain mulai Rp 350.000/tahun. Semua akun domain dan hosting didaftarkan atas nama Anda (kepemilikan penuh 100%), dan estimasi biaya perpanjangan tahun ke-2 diinformasikan di depan sebelum pengerjaan dimulai.',
+      en: 'All Pixelindo packages include hosting and active SSL HTTPS for the first year with zero hidden fees. If you need a custom domain (.com/.id), domain registration add-ons start from Rp 350,000/year. All domain and hosting accounts remain 100% in your name, and year-2 renewal rates are shared upfront before any work begins.',
     },
   },
   {
     id: 'faq-3',
     question: {
-      id: 'Bagaimana sistem pembayaran dan alur pengerjaannya?',
-      en: 'What are the payment terms and workflow?',
+      id: 'Bagaimana alur pengerjaan setelah kirim pesan ke WhatsApp dan sistem pembayarannya?',
+      en: 'What is the workflow after contacting WhatsApp and what are the payment terms?',
     },
     answer: {
-      id: 'Alurnya sederhana: (1) Konsultasi & pilih paket/estimasi di WA, (2) DP 50% untuk mulai desain & development, (3) Review preview link & revisi, (4) Pelunasan 50% sebelum website dipublikasikan ke domain utama Anda.',
-      en: 'Simple workflow: (1) Consult & confirm scope on WhatsApp, (2) 50% down payment to start design & build, (3) Preview link review & revisions, (4) Remaining 50% upon launch to your live domain.',
+      id: 'Alur pengerjaan transparan dalam 4 tahap: (1) Diskusi kebutuhan via WhatsApp & checklist materi ringkas (teks/foto/referensi), (2) DP 50% untuk memulai desain & development, (3) Review link preview langsung dari HP/laptop + revisi sesuai paket, (4) Pelunasan 50% sebelum website dipublikasikan dan serah terima penuh akses akun beserta garansi bug teknis 30 hari.',
+      en: 'Our 4-step transparent workflow: (1) Scope alignment on WhatsApp + concise content checklist, (2) 50% down payment to begin design & build, (3) Live preview link review on mobile/desktop + included revisions, (4) Remaining 50% before launch, full account handover, and 30-day technical bug warranty.',
     },
   },
   {

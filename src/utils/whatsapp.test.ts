@@ -2,6 +2,7 @@ import {
   buildEstimateMessage,
   buildGeneralInquiryMessage,
   buildPackageOrderMessage,
+  buildReviewSubmissionMessage,
   buildWhatsAppUrl,
   sanitizePhoneNumber,
 } from './whatsapp';
@@ -68,5 +69,28 @@ describe('whatsapp utilities', () => {
     });
     expect(custom).toContain('Custom quote');
     expect(custom).toContain('None');
+  });
+
+  it('formats review submission messages in ID and EN', () => {
+    const idMsg = buildReviewSubmissionMessage({
+      lang: 'id',
+      name: 'Budi',
+      role: 'UMKM',
+      serviceUsed: 'Landing Starter',
+      rating: 5,
+      quote: 'Sangat membantu',
+    });
+    expect(idMsg).toContain('Budi');
+    expect(idMsg).toContain('5/5');
+    expect(idMsg).toContain('Sangat membantu');
+
+    const enMsg = buildReviewSubmissionMessage({
+      lang: 'en',
+      name: 'Alex',
+      rating: 4,
+      quote: 'Clean layout',
+    });
+    expect(enMsg).toContain('Alex');
+    expect(enMsg).toContain('4/5');
   });
 });

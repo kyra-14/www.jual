@@ -9,10 +9,10 @@ describe('calculateEstimate', () => {
     });
 
     expect(result.isCustom).toBe(false);
-    expect(result.basePrice).toBe(900000);
+    expect(result.basePrice).toBe(700000);
     expect(result.scalePrice).toBe(0);
     expect(result.addOnsTotal).toBe(0);
-    expect(result.totalPrice).toBe(900000);
+    expect(result.totalPrice).toBe(700000);
   });
 
   it('adds scale cost and unique selected add-ons accurately', () => {
@@ -22,13 +22,13 @@ describe('calculateEstimate', () => {
       addOnIds: ['domain-hosting', 'seo-speed', 'domain-hosting'],
     });
 
-    // 1.500.000 + 450.000 + 350.000 + 300.000 = 2.600.000
+    // 1.200.000 + 450.000 + 350.000 + 300.000 = 2.300.000
     expect(result.isCustom).toBe(false);
-    expect(result.basePrice).toBe(1500000);
+    expect(result.basePrice).toBe(1200000);
     expect(result.scalePrice).toBe(450000);
     expect(result.addOnsTotal).toBe(650000);
     expect(result.selectedAddOns).toHaveLength(2);
-    expect(result.totalPrice).toBe(2600000);
+    expect(result.totalPrice).toBe(2300000);
   });
 
   it('flags Custom Application as isCustom and only sums selected add-ons', () => {

@@ -5,48 +5,42 @@ export interface TestimonialItem {
   name: string;
   role: LocalizedText;
   serviceUsed: LocalizedText;
+  rating: number;
   quote: LocalizedText;
 }
 
 export const testimonials: TestimonialItem[] = [
   {
     id: 'testi-1',
-    name: 'Rizky Pratama',
-    role: { id: 'Owner Kedai Kopi Nusantara (UMKM)', en: 'Owner of Kopi Nusantara (SME)' },
-    serviceUsed: { id: 'Landing Page Growth', en: 'Landing Page Growth' },
+    name: 'Rizky Ramadhani',
+    role: { id: 'Pelajar Teknik Elektronika & Kreator IoT', en: 'Electronics Student & IoT Maker' },
+    serviceUsed: { id: 'Portfolio Personal — Teknik Elektronika & IoT', en: 'Personal Portfolio — Electronics & IoT' },
+    rating: 5,
     quote: {
-      id: 'Enak banget karena dari awal sudah tahu estimasi biayanya. Tampilan di HP ringan dan calon pembeli tinggal klik langsung masuk WhatsApp.',
-      en: 'Super transparent pricing from the start. The mobile layout is fast and buyers can order via WhatsApp in one tap.',
+      id: 'Website portfolio saya jadi rapi untuk menampilkan proyek Arduino, desain PCB, dan tautan GitHub saat melamar magang maupun lomba.',
+      en: 'My portfolio now presents Arduino projects, PCB designs, and GitHub links cleanly for internships and competitions.',
     },
   },
   {
     id: 'testi-2',
-    name: 'Nadia Kusuma',
-    role: { id: 'Career Coach & Pembicara', en: 'Career Coach & Speaker' },
-    serviceUsed: { id: 'Landing Campaign Pro', en: 'Landing Campaign Pro' },
+    name: 'Dimas Saputra',
+    role: { id: 'Pengembang Proyek Smart Home IoT', en: 'Smart Home IoT Project Lead' },
+    serviceUsed: { id: 'SMART MAKET IoT — 6 Ruangan', en: 'SMART MAKET IoT — 6 Rooms' },
+    rating: 5,
     quote: {
-      id: 'Web personal brand saya jadi terlihat jauh lebih kredibel. Proses revisinya cepat dan komunikasinya langsung nyambung.',
-      en: 'My personal brand immediately looked much more credible. Revisions were fast and communication was effortless.',
+      id: 'Kontrol 6 saklar lampu maket lewat denah interaktif berjalan responsif di desktop maupun HP PWA, lengkap dengan pemetaan pin ESP8266.',
+      en: 'Controlling 6 room switches via the interactive floor plan works smoothly on desktop and mobile PWA with clear ESP8266 pin mapping.',
     },
   },
   {
     id: 'testi-3',
-    name: 'Hendra Wijaya',
-    role: { id: 'Direktur PT Arjuna Karya', en: 'Director at PT Arjuna Karya' },
-    serviceUsed: { id: 'Company Business Authority', en: 'Company Business Authority' },
+    name: 'Putri Andini',
+    role: { id: 'Pemilik Minimalist Home Living', en: 'Owner of Minimalist Home Living' },
+    serviceUsed: { id: 'Minimalist — Toko Online Furnitur', en: 'Minimalist — Online Furniture Store' },
+    rating: 5,
     quote: {
-      id: 'Sekarang saat ikut tender atau kenalan dengan klien baru, cukup kirim link company profile Pixelindo. Rapi dan profesional.',
-      en: 'Now when pitching to partners or tenders, we just share our Pixelindo-built site. Clean, fast, and professional.',
-    },
-  },
-  {
-    id: 'testi-4',
-    name: 'Sinta Maharani',
-    role: { id: 'Founder Lumina Glow', en: 'Founder of Lumina Glow' },
-    serviceUsed: { id: 'Smart Online Shop', en: 'Smart Online Shop' },
-    quote: {
-      id: 'Katalog produknya gampang dipakai pelanggan lewat HP. Orderan masuk lebih tertata dan tim kami hemat banyak waktu.',
-      en: 'Customers find it super easy to browse on mobile. Orders come in structured and save our team hours every day.',
+      id: 'Tampilan toko yang terang dan minimalis bikin foto produk furnitur terlihat menonjol. Pembeli lebih mudah menelusuri katalog dari HP.',
+      en: 'The bright minimalist layout highlights our furniture photos clearly, making it easy for shoppers to browse the catalog on mobile.',
     },
   },
 ];

@@ -16,15 +16,17 @@ export function SectionHeader({
   return (
     <div className={`max-w-2xl ${alignClass}`}>
       {eyebrow && (
-        <span className="inline-flex items-center rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">
           {eyebrow}
-        </span>
+        </p>
       )}
-      <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+      <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.025em] text-slate-900 sm:text-3xl lg:text-4xl">
         {title}
       </h1>
       {subtitle && (
-        <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">{subtitle}</p>
+        <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-slate-600 sm:text-base">
+          {subtitle}
+        </p>
       )}
     </div>
   );

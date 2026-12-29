@@ -14,27 +14,31 @@ export function useScrollReveal(containerRef: RefObject<HTMLElement | null>, tri
       return;
     }
 
-    const ctx = gsap.context(() => {
-      const items = gsap.utils.toArray<HTMLElement>('[data-reveal]');
-      items.forEach((item, index) => {
-        gsap.from(item, {
-          y: 22,
-          opacity: 0,
-          duration: 0.55,
-          delay: Math.min(index * 0.04, 0.2),
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: item,
-            start: 'top 88%',
-            once: true,
-          },
+    try {
+      const ctx = gsap.context(() => {
+        const items = gsap.utils.toArray<HTMLElement>('[data-reveal]');
+        items.forEach((item, index) => {
+          gsap.from(item, {
+            y: 22,
+            opacity: 0,
+            duration: 0.55,
+            delay: Math.min(index * 0.04, 0.2),
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 88%',
+              once: true,
+            },
+          });
         });
-      });
-    }, container);
+      }, container);
 
-    return () => {
-      ctx.revert();
-    };
+      return () => {
+        ctx.revert();
+      };
+    } catch {
+      return undefined;
+    }
   }, [containerRef, triggerKey]);
 }

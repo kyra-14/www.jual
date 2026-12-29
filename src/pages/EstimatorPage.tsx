@@ -1,6 +1,6 @@
 import { Check, MessageCircle, RotateCcw } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SectionHeader } from '../components/SectionHeader';
 import { useLanguage } from '../context/LanguageContext';
@@ -11,21 +11,25 @@ import { calculateEstimate } from '../utils/calculateEstimate';
 import { formatPriceLabel, formatRupiah } from '../utils/formatCurrency';
 import { buildEstimateMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 
-const VALID_SERVICE_IDS: ServiceCategoryId[] = ['landing', 'company', 'ecommerce', 'custom'];
+const VALID_SERVICE_IDS = estimatorServices.map((s) => s.id);
 
 export default function EstimatorPage() {
   const { lang, pick } = useLanguage();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const initialService = useMemo<ServiceCategoryId>(() => {
+  const paramService = useMemo<ServiceCategoryId>(() => {
     const param = searchParams.get('type') as ServiceCategoryId | null;
     return param && VALID_SERVICE_IDS.includes(param) ? param : 'landing';
   }, [searchParams]);
 
-  const [serviceId, setServiceId] = useState<ServiceCategoryId>(initialService);
+  const [serviceId, setServiceId] = useState<ServiceCategoryId>(paramService);
   const [scaleId, setScaleId] = useState<string>(estimatorScales[0].id);
   const [addOnIds, setAddOnIds] = useState<string[]>([]);
   const [notes, setNotes] = useState<string>('');
+
+  useEffect(() => {
+    setServiceId(paramService);
+  }, [paramService]);
 
   const estimate = useMemo(
     () => calculateEstimate({ serviceId, scaleId, addOnIds }),
@@ -43,6 +47,9 @@ export default function EstimatorPage() {
     setScaleId(estimatorScales[0].id);
     setAddOnIds([]);
     setNotes('');
+    if (searchParams.has('type')) {
+      setSearchParams({}, { replace: true });
+    }
   };
 
   const waHref = buildWhatsAppUrl(
@@ -82,7 +89,7 @@ export default function EstimatorPage() {
                     type="button"
                     onClick={() => setServiceId(option.id)}
                     aria-pressed={selected}
-                    className={`flex flex-col justify-between rounded-xl border p-4 text-left transition-all ${
+                    className={`flex flex-col justify-between rounded-xl border p-4 text-left transition-colors ${
                       selected
                         ? 'border-brand-600 bg-brand-50/70 ring-2 ring-brand-200'
                         : 'border-slate-200 bg-white hover:border-slate-300'
@@ -96,13 +103,22 @@ export default function EstimatorPage() {
                         {pick(option.description)}
                       </span>
                     </div>
-                    <span className="mt-3 inline-block text-sm font-extrabold text-brand-700">
-                      {formatPriceLabel({
-                        amount: option.isCustom ? null : option.basePrice,
-                        lang,
-                        isCustom: option.isCustom,
-                      })}
-                    </span>
+                    <div className="mt-3 flex flex-wrap items-baseline gap-x-2">
+                      {option.originalBasePrice != null &&
+                        !option.isCustom &&
+                        option.originalBasePrice > option.basePrice && (
+                          <s className="text-xs font-medium text-slate-400 line-through">
+                            {formatRupiah(option.originalBasePrice)}
+                          </s>
+                        )}
+                      <span className="inline-block text-sm font-extrabold text-brand-700">
+                        {formatPriceLabel({
+                          amount: option.isCustom ? null : option.basePrice,
+                          lang,
+                          isCustom: option.isCustom,
+                        })}
+                      </span>
+                    </div>
                   </button>
                 );
               })}
@@ -123,7 +139,7 @@ export default function EstimatorPage() {
                     type="button"
                     onClick={() => setScaleId(option.id)}
                     aria-pressed={selected}
-                    className={`flex w-full items-center justify-between gap-4 rounded-xl border p-4 text-left transition-all ${
+                    className={`flex w-full items-center justify-between gap-4 rounded-xl border p-4 text-left transition-colors ${
                       selected
                         ? 'border-brand-600 bg-brand-50/70 ring-2 ring-brand-200'
                         : 'border-slate-200 bg-white hover:border-slate-300'
@@ -163,7 +179,7 @@ export default function EstimatorPage() {
                 return (
                   <label
                     key={addon.id}
-                    className={`flex cursor-pointer items-start justify-between gap-3 rounded-xl border p-4 transition-all ${
+                    className={`flex cursor-pointer items-start justify-between gap-3 rounded-xl border p-4 transition-colors focus-within:ring-2 focus-within:ring-brand-600 focus-within:ring-offset-2 ${
                       checked
                         ? 'border-brand-600 bg-brand-50/60 ring-1 ring-brand-200'
                         : 'border-slate-200 bg-white hover:border-slate-300'
@@ -212,6 +228,7 @@ export default function EstimatorPage() {
             <textarea
               id="estimate-notes"
               rows={3}
+              maxLength={500}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder={pick(translations.estimator.notesPlaceholder)}
@@ -269,6 +286,7 @@ export default function EstimatorPage() {
                 initial={{ opacity: 0.5, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.2 }}
+                aria-live="polite"
                 data-testid="estimate-total"
                 className="mt-1 text-2xl font-extrabold tracking-tight text-brand-400 sm:text-3xl"
               >

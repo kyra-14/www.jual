@@ -1,0 +1,23 @@
+{
+  "business": "Pixelindo",
+  "currency": "IDR",
+  "unit": "proyek",
+  "price": 1030000,
+  "price_note": "Rata-rata tertimbang konservatif paket entry (50% Landing Rp 700.000 + 30% Company Rp 1.200.000 + 20% E-Commerce Rp 1.600.000).",
+  "variable": {
+    "biaya_transfer_admin_estimasi": 10000
+  },
+  "fixed_monthly": {
+    "hosting_domain_tahunan_dibagi_12": 150000
+  },
+  "startup": {
+    "hosting_domain_tahun_pertama": 1800000
+  },
+  "plan_per_month": 10,
+  "capacity_per_month": 10,
+  "ramp_per_month": [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10],
+  "notes": [
+    "Input pengguna: biaya hosting/domain Rp 1.800.000 (diasumsikan paket tahunan gabungan untuk banyak situs) dan target/kapasitas 10 proyek/bulan.",
+    "Belum termasuk: upah/gaji owner & tim developer, internet, tools berbayar, budget iklan (CAC), serta pajak."
+  ]
+}

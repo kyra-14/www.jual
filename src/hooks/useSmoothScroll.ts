@@ -13,36 +13,57 @@ export function useSmoothScroll(pathname: string) {
     const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
-    const lenis = new Lenis({
-      duration: 1.05,
-      smoothWheel: true,
-      touchMultiplier: 1.2,
-    });
+    let lenis: Lenis | null = null;
+    let tick: ((time: number) => void) | null = null;
 
-    lenisRef.current = lenis;
-    lenis.on('scroll', ScrollTrigger.update);
+    try {
+      lenis = new Lenis({
+        duration: 1.05,
+        smoothWheel: true,
+        touchMultiplier: 1.2,
+      });
 
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
+      lenisRef.current = lenis;
+      lenis.on('scroll', ScrollTrigger.update);
 
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+      tick = (time: number) => {
+        try {
+          lenis?.raf(time * 1000);
+        } catch {
+          // Abaikan frame error agar tidak mematahkan loop render
+        }
+      };
+
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    } catch {
+      lenisRef.current = null;
+    }
 
     return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-      lenisRef.current = null;
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      try {
+        if (tick) gsap.ticker.remove(tick);
+        lenis?.destroy();
+      } catch {
+        // Abaikan error saat cleanup
+      } finally {
+        lenisRef.current = null;
+      }
     };
   }, []);
 
   useEffect(() => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    } else if (typeof window !== 'undefined') {
-      window.scrollTo(0, 0);
+    try {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else if (typeof window !== 'undefined') {
+        window.scrollTo(0, 0);
+      }
+      ScrollTrigger.refresh();
+    } catch {
+      if (typeof window !== 'undefined') {
+        window.scrollTo(0, 0);
+      }
     }
-    ScrollTrigger.refresh();
   }, [pathname]);
 }

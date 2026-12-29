@@ -10,7 +10,7 @@ export function Footer() {
   const waHref = buildWhatsAppUrl(buildGeneralInquiryMessage(lang));
 
   return (
-    <footer className="border-t border-slate-200 bg-white pt-12 pb-24 md:pb-12">
+    <footer className="border-t border-slate-200 bg-white pt-12 pb-28 md:pb-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5 space-y-4">

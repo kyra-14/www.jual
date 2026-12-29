@@ -20,9 +20,12 @@ export default function PortfolioPage() {
       ? portfolioItems
       : portfolioItems.filter((item) => item.category === filter);
 
+  const availableCategories = new Set(portfolioItems.map((item) => item.category));
   const filters: Array<{ id: 'all' | ServiceCategoryId; label: string }> = [
     { id: 'all', label: pick(translations.portfolio.filterAll) },
-    ...serviceCategories.map((cat) => ({ id: cat.id, label: pick(cat.name) })),
+    ...serviceCategories
+      .filter((cat) => availableCategories.has(cat.id))
+      .map((cat) => ({ id: cat.id, label: pick(cat.name) })),
   ];
 
   return (

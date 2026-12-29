@@ -8,7 +8,7 @@ import { serviceCategories } from '../data/services';
 import { translations } from '../data/translations';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import type { ServiceCategoryId } from '../types/common';
-import { formatPriceLabel } from '../utils/formatCurrency';
+import { formatPriceLabel, formatRupiah } from '../utils/formatCurrency';
 
 export default function ServicesPage() {
   const { lang, pick } = useLanguage();
@@ -30,10 +30,15 @@ export default function ServicesPage() {
       />
 
       {/* Category Quick Filter */}
-      <div className="mt-8 flex flex-wrap gap-2">
+      <div
+        role="group"
+        aria-label={pick(translations.services.title)}
+        className="mt-8 flex flex-wrap gap-2"
+      >
         <button
           type="button"
           onClick={() => setActiveCategory('all')}
+          aria-pressed={activeCategory === 'all'}
           className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
             activeCategory === 'all'
               ? 'bg-slate-900 text-white'
@@ -48,6 +53,7 @@ export default function ServicesPage() {
             key={cat.id}
             type="button"
             onClick={() => setActiveCategory(cat.id)}
+            aria-pressed={activeCategory === cat.id}
             className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
               activeCategory === cat.id
                 ? 'bg-brand-600 text-white'
@@ -75,13 +81,22 @@ export default function ServicesPage() {
                 </h2>
                 <p className="mt-1 max-w-2xl text-sm text-slate-600">{pick(category.shortDesc)}</p>
               </div>
-              <span className="inline-flex shrink-0 self-start rounded-full bg-brand-50 px-3.5 py-1.5 text-sm font-bold text-brand-700 border border-brand-200 sm:self-auto">
-                {formatPriceLabel({
-                  amount: category.startingPrice,
-                  lang,
-                  startingFrom: !category.isCustom,
-                  isCustom: category.isCustom,
-                })}
+              <span className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-brand-50 px-3.5 py-1.5 text-sm font-bold text-brand-700 border border-brand-200 sm:self-auto">
+                {category.startingOriginalPrice != null &&
+                  category.startingPrice != null &&
+                  category.startingOriginalPrice > category.startingPrice && (
+                    <s className="text-xs font-medium text-slate-400 line-through">
+                      {formatRupiah(category.startingOriginalPrice)}
+                    </s>
+                  )}
+                <span>
+                  {formatPriceLabel({
+                    amount: category.startingPrice,
+                    lang,
+                    startingFrom: !category.isCustom,
+                    isCustom: category.isCustom,
+                  })}
+                </span>
               </span>
             </div>
 
@@ -93,6 +108,31 @@ export default function ServicesPage() {
           </section>
         ))}
       </div>
+
+      {/* Delivery Workflow & Transparency Guarantees */}
+      <section
+        data-reveal
+        aria-labelledby="delivery-workflow-heading"
+        className="mt-14 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8"
+      >
+        <div className="max-w-2xl">
+          <h2 id="delivery-workflow-heading" className="text-xl font-extrabold text-slate-900 sm:text-2xl">
+            {pick(translations.services.ownershipTitle)}
+          </h2>
+          <p className="mt-2 text-sm text-slate-600">
+            {pick(translations.services.ownershipSubtitle)}
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {translations.services.workflowSteps[lang].map((step) => (
+            <div key={step.title} className="rounded-2xl border border-slate-100 bg-slate-50 p-4">
+              <h3 className="text-sm font-bold text-slate-900">{step.title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{step.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Custom Estimator Prompt Banner */}
       <div

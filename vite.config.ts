@@ -8,6 +8,7 @@ export default defineConfig({
   // Jika preview sementara di subpath github.io/<nama-repo>, ubah sementara menjadi '/<nama-repo>/'.
   base: '/',
   build: {
+    sourcemap: false,
     rollupOptions: {
       output: {
         manualChunks: {

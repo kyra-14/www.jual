@@ -1,0 +1,26 @@
+# Monopoly lens
+Score: 3 | Vote: PASS
+
+## What is strong
+- **Zero-cost storefront infrastructure and disciplined engineering:** The acquisition site itself runs free on GitHub Pages with Vite, React, Tailwind, bilingual ID/EN support, 35 automated tests, and OWASP Top 10:2025 hardening—keeping fixed storefront overhead near zero while demonstrating baseline technical competence.
+- **Structured pre-qualification before human contact:** Requiring visitors to browse tiered pricing or use the interactive estimator before triggering a pre-filled WhatsApp message reduces unstructured discovery friction, and the 50% upfront DP / 50% pre-publish split protects cash flow during delivery.
+- **Turnkey bundling for non-technical buyers:** Including active hosting and SSL across all 12 tiers (plus a clear +Rp 350.000 `.com/.id` domain and capacity upgrade add-on) removes technical setup friction at the point of purchase.
+
+## What would kill it (the top 3, most dangerous first)
+1. **Head-on commodity competition with no small market to dominate:** Under the Monopoly lens, competition destroys profit. Pixelindo targets an ultra-broad mix—UMKM, Personal Brand, Corporate, Startup, and General ("Umum") across Indonesia—while competing with discounted entry pricing (Rp 700.000–Rp 4.200.000 with hosting, SSL, 2–3x revisions, and a 30-day bug warranty included). Without owning a narrow vertical or niche first, the business is trapped competing against freelancers, agencies, and DIY/AI site builders on thin margins.
+2. **No distribution engine—only a conversion button:** Distribution is half of a durable business. The brief details what happens *after* a buyer lands on the site (calculator to WhatsApp), but has zero mechanism for how visitors discover Pixelindo or how the first 100 customers arrive. A well-built storefront on an unpointed custom domain with no distribution channel does not generate demand.
+3. **Zero defensibility against month-six copycats:** None of the four durable business pillars are present yet. There is no 10x proprietary technology or delivery know-how described in the client deliverables, no network effect across clients, unclear economies of scale in 3–21 day bespoke service delivery, and no brand moat (testimonials are still template/dummy entries and the portfolio shows 3 sample projects). Any competitor can replicate the pricing tiers, estimator, and WhatsApp flow quickly.
+
+## The questions I would ask the founder
+- **What is the small market you can dominate first, and what is your secret?** Why target UMKM, Personal Brands, Corporates, Startups, and General buyers all at once instead of starting with one specific Indonesian segment where you can capture a commanding share? What do you know about serving that segment that others do not? (Map competitors and positioning gaps via `/founder-competitors` and test segment demand via `/founder-consumer`.)
+- **Who else sells this within reach of the same buyer, and why is this 10x better rather than just cheaper?** What are competing freelancers, web studios, and site builders charging for comparable deliverables, and what stops a copycat from matching your Rp 700.000–Rp 1.450.000 tiers in month six? (Needs structured mapping via `/founder-competitors`.)
+- **How do the first 100 customers arrive, and what does each one cost?** What repeatable distribution channel brings buyers to the storefront, and what is the expected customer acquisition cost (CAC) and conversion rate? These numbers are missing from the brief. (Needs buyer-channel testing via `/founder-consumer` and acquisition math via `/founder-cfo`.)
+- **Do the unit economics work once real delivery and hosting costs are counted?** The brief omits real ongoing hosting/SSL costs per client, labor hours per tier, team capacity, and post-year-one renewal economics. At Rp 700.000 for a Landing Page including hosting, SSL, 2–3 revisions, and a 30-day bug warranty, what is the actual net margin and monthly delivery capacity? (Needs unit economics and sensitivity modeling via `/founder-cfo`.)
+- **Why now, and why is this the right team for a 10-year position?** What market shift makes this timing uniquely advantageous, and what founder/team edge—once dummy testimonials, sample-only portfolio items, and unconfigured DNS are resolved—will keep the business defensible in ten years?
+
+## If FUND IF: the conditions
+Not applicable—current vote is **PASS** under the Monopoly lens. Reconsideration as **FUND IF** would require:
+1. Narrowing from broad "Umum" targeting to a single winnable niche where Pixelindo can establish dominance before expanding (`/founder-competitors`, `/founder-consumer`).
+2. Defining a repeatable distribution channel with measured CAC and conversion assumptions (`/founder-consumer`, `/founder-cfo`).
+3. Demonstrating a defensible moat (proprietary/reusable delivery engine, 10x outcome/speed advantage, or recurring lock-in) alongside positive unit economics after real hosting, SSL, labor, and revision costs (`/founder-cfo`).
+4. Completing baseline launch readiness: configuring the custom domain DNS and replacing template/dummy testimonials and sample-only proof with verified client results.

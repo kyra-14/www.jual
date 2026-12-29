@@ -6,10 +6,12 @@
   html {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: auto;
+    overflow-x: clip;
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 overflow-x-hidden;
+    @apply bg-slate-50 text-slate-900;
+    overflow-x: clip;
   }
 
   :focus-visible {

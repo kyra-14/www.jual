@@ -1,0 +1,66 @@
+{
+  "business": "Pixelindo",
+  "target": "Pemilik UMKM, personal brand, dan perusahaan kecil-menengah di Indonesia yang butuh website cepat, mobile-first, dan harga jelas sejak awal tanpa risiko biaya tersembunyi.",
+  "segments": [
+    {
+      "name": "UMKM Lokal & F&B / Jasa",
+      "share": 0.45,
+      "income": [4000000, 15000000]
+    },
+    {
+      "name": "Personal Brand / Kreator / Freelancer",
+      "share": 0.25,
+      "income": [5000000, 20000000]
+    },
+    {
+      "name": "Company Kecil-Menengah / B2B",
+      "share": 0.2,
+      "income": [15000000, 60000000]
+    },
+    {
+      "name": "Startup / Pemilik Ide App Custom",
+      "share": 0.1,
+      "income": [12000000, 50000000]
+    }
+  ],
+  "behaviours": [
+    {
+      "name": "Pemburu Transparansi Harga",
+      "share": 0.25,
+      "how": "Menutup tab website yang menyuruh 'DM untuk harga'; langsung mengecek kalkulator estimasi sebelum chat WA."
+    },
+    {
+      "name": "Pengecek Portofolio & Bukti Nyata",
+      "share": 0.25,
+      "how": "Membuka contoh website langsung dari HP dan membaca testimoni untuk memastikan vendor bisa dipercaya sebelum bayar DP."
+    },
+    {
+      "name": "Pembanding Marketplace (Sribu/Fastwork)",
+      "share": 0.2,
+      "how": "Membandingkan paket Rp 700 rb dengan freelancer Rp 300 rb–500 rb di Fastwork/Sribu yang punya escrow."
+    },
+    {
+      "name": "Siap Pakai / Anti Ribet Teknis",
+      "share": 0.15,
+      "how": "Tidak paham domain/hosting/SSL dan mau semua beres terima jadi dalam 1 minggu."
+    },
+    {
+      "name": "Pertimbangkan Bikin Sendiri (DIY/AI)",
+      "share": 0.15,
+      "how": "Mempertimbangkan Niagahoster/AI builder agar lebih hemat, hanya mau bayar jasa jika hasil dan waktunya jauh lebih baik."
+    }
+  ],
+  "objections": [
+    "Khawatir ada biaya tersembunyi atau lonjakan biaya perpanjangan hosting & domain di tahun ke-2.",
+    "Takut developer hilang kontak atau lambat membalas setelah DP 50% ditransfer.",
+    "Khawatir akun domain dan hosting ditahan vendor sehingga sulit pindah di kemudian hari.",
+    "Ragu karena portofolio nyata masih sedikit dan belum melihat studi kasus bisnis serupa.",
+    "Merasa Rp 700 rb masih lebih mahal dibanding freelancer Rp 300 rb–500 rb di marketplace.",
+    "Belum siap materi teks/copywriting maupun foto produk, sehingga malas mulai."
+  ],
+  "habits": [
+    "Mayoritas browsing link jasa lewat HP dari Instagram, WhatsApp grup, atau Google Search.",
+    "Sering chat di jam kerja (09.00–18.00 WIB) untuk tanya estimasi dan lama pengerjaan.",
+    "Membaca ulang rincian biaya sebelum memutuskan DP."
+  ]
+}
