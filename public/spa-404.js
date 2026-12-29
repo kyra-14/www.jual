@@ -2,7 +2,7 @@
 // Ubah pathSegmentsToKeep menjadi 1 jika deploy sementara di https://username.github.io/nama-repo/
 // Biarkan 0 jika menggunakan custom domain di root (https://domainanda.com/).
 (function () {
-  var pathSegmentsToKeep = 0;
+  var pathSegmentsToKeep = 1;
   var l = window.location;
   try {
     var baseSegments = l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/');

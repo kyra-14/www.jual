@@ -98,7 +98,7 @@ describe('Feature Pages', () => {
     renderWithProviders(<PortfolioPage />);
     const images = screen.getAllByRole('img');
     expect(images).toHaveLength(3);
-    expect(images[0].getAttribute('src')).toContain('/assets/portfolio/');
+    expect(images[0].getAttribute('src')).toContain('assets/portfolio/');
 
     const ecommerceCount = portfolioItems.filter((i) => i.category === 'ecommerce').length;
 

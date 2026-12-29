@@ -31,7 +31,7 @@ export const siteConfig = {
   defaultLanguage: 'id' as Language,
 
   assets: {
-    icon: '/assets/pixelindo-icon.jpg',
-    logoBanner: '/assets/pixelindo-logo.jpg',
+    icon: `${import.meta.env.BASE_URL}assets/pixelindo-icon.jpg`,
+    logoBanner: `${import.meta.env.BASE_URL}assets/pixelindo-logo.jpg`,
   },
 } as const;

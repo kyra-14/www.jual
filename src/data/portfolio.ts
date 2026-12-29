@@ -23,7 +23,7 @@ export const portfolioItems: PortfolioItem[] = [
       en: 'Personal Portfolio — Electronics & IoT',
     },
     clientType: { id: 'Personal Brand', en: 'Personal Brand' },
-    imageSrc: '/assets/portfolio/personal-iot-portfolio.jpg',
+    imageSrc: `${import.meta.env.BASE_URL}assets/portfolio/personal-iot-portfolio.jpg`,
     imageAlt: {
       id: 'Tampilan website portfolio personal tema gelap untuk bidang IoT, Arduino, dan Desain PCB',
       en: 'Dark-themed personal portfolio website for IoT, Arduino, and PCB Design',
@@ -51,7 +51,7 @@ export const portfolioItems: PortfolioItem[] = [
       en: 'SMART MAKET IoT — 6-Room Smart Home Control',
     },
     clientType: { id: 'Custom Web & IoT', en: 'Custom Web & IoT' },
-    imageSrc: '/assets/portfolio/smart-maket-iot.jpg',
+    imageSrc: `${import.meta.env.BASE_URL}assets/portfolio/smart-maket-iot.jpg`,
     imageAlt: {
       id: 'Dashboard SMART MAKET IoT dengan denah rumah interaktif 6 ruangan dan saklar ESP8266',
       en: 'SMART MAKET IoT dashboard with interactive 6-room floor plan and ESP8266 switches',
@@ -79,7 +79,7 @@ export const portfolioItems: PortfolioItem[] = [
       en: 'Minimalist — Home & Living Online Store',
     },
     clientType: { id: 'Toko Online Retail', en: 'Retail E-Commerce' },
-    imageSrc: '/assets/portfolio/minimalist-ecommerce.jpg',
+    imageSrc: `${import.meta.env.BASE_URL}assets/portfolio/minimalist-ecommerce.jpg`,
     imageAlt: {
       id: 'Tampilan toko online Minimalist untuk produk furnitur dan dekorasi rumah',
       en: 'Minimalist online store layout for furniture and home decor products',

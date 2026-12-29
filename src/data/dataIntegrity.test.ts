@@ -46,7 +46,7 @@ describe('Business data integrity', () => {
 
     for (const item of portfolioItems) {
       expect(validCategories).toContain(item.category);
-      expect(item.imageSrc).toMatch(/^\/assets\/portfolio\//);
+      expect(item.imageSrc).toMatch(/assets\/portfolio\//);
       expect(item.title.id.trim()).not.toBe('');
       expect(item.title.en.trim()).not.toBe('');
       expect(item.summary.id.trim()).not.toBe('');

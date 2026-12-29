@@ -55,11 +55,11 @@ describe('OWASP Top 10:2025 Security & Robustness Controls', () => {
     expect(indexHtml).toContain('name="referrer" content="strict-origin-when-cross-origin"');
     expect(indexHtml).toContain('http-equiv="Content-Security-Policy"');
     expect(indexHtml).toContain("script-src 'self'");
-    expect(indexHtml).toContain('src="/spa-restore.js"');
+    expect(indexHtml).toContain('spa-restore.js"');
 
     expect(notFoundHtml).toContain('name="referrer" content="strict-origin-when-cross-origin"');
     expect(notFoundHtml).toContain('http-equiv="Content-Security-Policy"');
-    expect(notFoundHtml).toContain('src="/spa-404.js"');
+    expect(notFoundHtml).toContain('spa-404.js"');
   });
 
   it('A05: WhatsApp URL builder strips control/bidi chars, truncates long text, and keeps recipient phone', () => {

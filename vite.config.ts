@@ -4,9 +4,9 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  // Gunakan '/' untuk custom domain di GitHub Pages.
-  // Jika preview sementara di subpath github.io/<nama-repo>, ubah sementara menjadi '/<nama-repo>/'.
-  base: '/',
+  // Saat live di subpath GitHub Pages (https://kyra-14.github.io/www.jual/), gunakan '/www.jual/'.
+  // Setelah custom domain DNS & public/CNAME aktif, ubah kembali menjadi '/'.
+  base: '/www.jual/',
   build: {
     sourcemap: false,
     rollupOptions: {
