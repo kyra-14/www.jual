@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import {
   MAX_STORED_REVIEWS,
   USER_REVIEWS_STORAGE_KEY,
@@ -68,19 +68,38 @@ describe('reviews storage & stats utilities', () => {
     expect(loaded[0].name.length).toBeLessThanOrEqual(80);
     expect(loaded[0].quote.length).toBeLessThanOrEqual(500);
 
-    const setItemSpy = vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => {
-      throw new Error('QuotaExceededError');
+    const originalStorage = window.localStorage;
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: {
+        length: originalStorage.length,
+        key: (index: number) => originalStorage.key(index),
+        getItem: (key: string) => originalStorage.getItem(key),
+        setItem: () => {
+          throw new Error('QuotaExceededError');
+        },
+        removeItem: (key: string) => originalStorage.removeItem(key),
+        clear: () => originalStorage.clear(),
+      },
     });
 
-    const failedResult = saveStoredReview({
-      name: 'Quota User',
-      role: '',
-      serviceUsed: '',
-      rating: 5,
-      quote: 'Testing quota failure',
-    });
+    try {
+      const failedResult = saveStoredReview({
+        name: 'Quota User',
+        role: '',
+        serviceUsed: '',
+        rating: 5,
+        quote: 'Testing quota failure',
+      });
 
-    expect(failedResult.persisted).toBe(false);
-    setItemSpy.mockRestore();
+      expect(failedResult.persisted).toBe(false);
+    } finally {
+      Object.defineProperty(window, 'localStorage', {
+        configurable: true,
+        writable: true,
+        value: originalStorage,
+      });
+    }
   });
 });
