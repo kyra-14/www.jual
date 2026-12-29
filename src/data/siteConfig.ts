@@ -18,7 +18,7 @@ export const siteConfig = {
 
   email: 'pixelindo.studeo@gmail.com',
   // PLACEHOLDER — Ganti dengan domain resmi saat DNS sudah aktif
-  domain: 'pixelindo.example',
+  domain: 'kyrawa-company.my.id',
   location: {
     id: 'Indonesia (Layanan Remote Seluruh Indonesia)',
     en: 'Indonesia (Remote Service Nationwide & Global)',
