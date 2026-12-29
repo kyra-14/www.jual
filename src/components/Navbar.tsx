@@ -1,3 +1,4 @@
+import { Calculator, FolderKanban, HelpCircle, Home, Layers, MessageCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
